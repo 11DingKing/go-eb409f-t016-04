@@ -74,7 +74,7 @@ func (a *App) Run(ctx context.Context) error {
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
-		workerErr = a.worker.Run(context.Background())
+		workerErr = a.worker.Run(ctx)
 	}()
 
 	a.http = &http.Server{
